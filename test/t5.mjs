@@ -1,0 +1,18 @@
+import * as T from './harness.mjs';
+const { call, login, csrf, F, md5 } = T;
+await login();
+const t = await csrf();
+const before = await (await call('/sitemap.xml')).text();
+const locs = (s) => (s.match(/<loc>[^<]*<\/loc>/g) || []).length;
+console.log('sitemap before: locs', locs(before), 'has test url', before.includes('smoke-test-article'));
+const cover = '/uploads/cms/' + 'b'.repeat(20) + '.jpg';
+let r = await call('/admin/?a=save&c=articles', { method: 'POST', form: F({ t, id: '', base: 'research-gap', title: 'Smoke Test Article', summary: 's', date: '2026-12-04', cat: 'c', body: 'x', gi: 'g', img_path: cover, sg_paths: '' }) });
+console.log('add', r.status);
+const after = await (await call('/sitemap.xml')).text();
+console.log('sitemap after add: locs', locs(after), 'has smoke-test-article', after.includes('smoke-test-article'));
+const page = await call('/blog/smoke-test-article/');
+console.log('article page status', page.status);
+r = await call('/admin/?a=del&c=articles', { method: 'POST', form: F({ t, id: 'smoke-test-article' }) });
+console.log('del', r.status);
+const afterDel = await (await call('/sitemap.xml')).text();
+console.log('sitemap after delete: locs', locs(afterDel), 'has smoke', afterDel.includes('smoke-test-article'), 'identical to before', afterDel === before);

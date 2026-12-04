@@ -1,0 +1,11 @@
+import fs from 'node:fs'; import * as T from './harness.mjs'; const { call, seed } = T;
+await T.login(); const t = await T.csrf();
+const L0 = seed.collections;
+const id = process.argv[2]; const c = process.argv[3];
+let r = L0[c==='works'?'works':'blog'][id];
+let o = { t, id, title: r.title, en: r.en, spec: r.spec, form: r.form, lead: r.lead, deliv: (r.deliv||[]).join('\n') };
+await call('/admin/?a=save&c=works', { method: 'POST', form: T.F(o) });
+const path = process.argv[4];
+const now = await (await call(path)).text();
+const old = seed.pages[path + 'index.html'].split('https://rasheedresearch.com').join(T.B).split('https://brown-snake-328819.hostingersite.com').join(T.B);
+fs.writeFileSync('/tmp/nl/old.html', old.replace(/></g, '>\n<')); fs.writeFileSync('/tmp/nl/new.html', now.replace(/></g, '>\n<'));
