@@ -13,8 +13,8 @@ function origin(req) { return indexable() ? (process.env.SITE_URL || PROD).repla
 
 // old-site URLs that no longer have a page of their own
 const GONE = {
-  '/blog/citation-mistakes': '/blog/',
-  '/blog/infographic-learning': '/blog/',
+'/blog/citation-mistakes': '/blog/choose-research-title/',
+  '/blog/infographic-learning': '/blog/research-gap/',
 };
 
 function transform(html, req, path, image = '') {
