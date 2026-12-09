@@ -10,6 +10,7 @@ export const PHONE = '+201113728359';
 export const SHARE_IMAGE = '/uploads/share.jpg';
 export const SHARE_W = 1200;
 export const SHARE_H = 630;
+export const GA_ID = 'G-KV36TY6LBL';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const absUrl = (u, origin) => (!u ? '' : /^https?:\/\//i.test(u) ? u : origin + (u.startsWith('/') ? u : '/' + u));
@@ -158,6 +159,11 @@ export function seoPage(html, { path, origin, indexable = true, is404 = false, i
   if (desc) tags += '<meta name="twitter:description" content="' + esc(desc) + '">';
   tags += '<meta name="twitter:image" content="' + esc(img) + '">';
   tags += '<meta name="twitter:image:alt" content="' + esc(SITE_NAME + ' - ' + crumbTitle) + '">';
+
+  // Google Analytics 4 (gtag.js). Only on the real public site, so preview or
+  // non-indexable deploys don't send hits into the client's GA4 property.
+  if (indexable) tags += '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>'
+    + '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","' + GA_ID + '");</script>';
 
   return head + tags + body;
 }
