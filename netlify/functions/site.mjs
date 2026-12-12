@@ -65,7 +65,7 @@ export default async (req, ctx) => {
     return new Response(b, { headers: { 'content-type': MIME[m[3]], 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
-  if (path.endsWith('/index.html')) path = path.slice(0, -10);
+  if (path.endsWith('/index.html')) return Response.redirect(url.origin + path.slice(0, -10) + url.search, 301);
   if (GONE[path.replace(/\/$/, '')]) return Response.redirect(url.origin + GONE[path.replace(/\/$/, '')] + url.search, 301);
   if (path === '/404.html') return HTML(await notFound(req), 404);
   if (/\.html$/i.test(path)) return Response.redirect(url.origin + path.slice(0, -5) + '/' + url.search, 301);
